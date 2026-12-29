@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1d24">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Territory Maps">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Territory Map Tracker</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-180.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar shell">
+      <a class="brand" href="#/" aria-label="Territory Map Tracker home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 3.5 34 11.6v16.8L20 36.5 6 28.4V11.6L20 3.5Z" />
+          <path d="m12 24 6-10 4 7 3-4 4 7H12Z" />
+          <circle cx="27.5" cy="12.5" r="2" />
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-kicker">Your progress, mapped</span>
+          <span class="brand-name">Territory Map Tracker</span>
+        </span>
+      </a>
+      <nav class="toolbar" aria-label="Main actions">
+        <button id="install-app" type="button" hidden>Install app</button>
+        <button id="create-map" class="primary" type="button">Create map</button>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to light theme" title="Switch to light theme"></button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="app"></section>
+    </main>
+
+    <footer class="site-footer shell">
+      <span class="footer-note">Your maps are saved privately in this browser.</span>
+      <div class="data-tools" aria-label="Data backup">
+        <span class="data-tools-label">BACKUP &amp; RESTORE</span>
+        <button id="export-data" type="button">Export JSON</button>
+        <label class="file-button" for="import-file">Import JSON</label>
+        <input id="import-file" class="visually-hidden" type="file" accept="application/json,.json">
+      </div>
+    </footer>
+
+    <dialog id="create-dialog" aria-labelledby="create-title">
+      <form id="create-form">
+        <h2 id="create-title">Create a map</h2>
+        <div class="form-fields">
+          <label>
+            Map name
+            <input name="title" maxlength="100" required autocomplete="off">
+          </label>
+          <label>
+            Number of cells (9–1000)
+            <input name="count" type="number" min="9" max="1000" value="50" required>
+          </label>
+          <fieldset class="color-palette">
+            <legend>Territory color</legend>
+            <label class="color-option" title="Coral">
+              <input name="color" type="radio" value="#e76f51" aria-label="Coral">
+              <span class="color-swatch" style="--swatch-color:#e76f51" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Amber">
+              <input name="color" type="radio" value="#e9a23b" aria-label="Amber">
+              <span class="color-swatch" style="--swatch-color:#e9a23b" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Lime">
+              <input name="color" type="radio" value="#8fae3b" aria-label="Lime">
+              <span class="color-swatch" style="--swatch-color:#8fae3b" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Green">
+              <input name="color" type="radio" value="#52a675" aria-label="Green">
+              <span class="color-swatch" style="--swatch-color:#52a675" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Teal">
+              <input name="color" type="radio" value="#2a9d8f" aria-label="Teal">
+              <span class="color-swatch" style="--swatch-color:#2a9d8f" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Sky blue">
+              <input name="color" type="radio" value="#45a7d8" aria-label="Sky blue">
+              <span class="color-swatch" style="--swatch-color:#45a7d8" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Blue">
+              <input name="color" type="radio" value="#4f8cff" aria-label="Blue" checked>
+              <span class="color-swatch" style="--swatch-color:#4f8cff" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Indigo">
+              <input name="color" type="radio" value="#6658d3" aria-label="Indigo">
+              <span class="color-swatch" style="--swatch-color:#6658d3" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Violet">
+              <input name="color" type="radio" value="#9b59b6" aria-label="Violet">
+              <span class="color-swatch" style="--swatch-color:#9b59b6" aria-hidden="true"></span>
+            </label>
+            <label class="color-option" title="Rose">
+              <input name="color" type="radio" value="#d85d88" aria-label="Rose">
+              <span class="color-swatch" style="--swatch-color:#d85d88" aria-hidden="true"></span>
+            </label>
+          </fieldset>
+          <label>
+            Cell note (optional)
+            <input name="cellNote" maxlength="100" placeholder="For example, 15 minutes">
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button id="cancel-create" type="button">Cancel</button>
+          <button class="primary" type="submit">Create map</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <h2 id="delete-title">Delete this map?</h2>
+      <p id="delete-description"></p>
+      <div class="dialog-actions">
+        <button id="cancel-delete" type="button">Cancel</button>
+        <button id="confirm-delete" class="danger" type="button">Delete map</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
