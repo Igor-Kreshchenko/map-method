@@ -1,5 +1,5 @@
-:root{color-scheme:dark;--page:#0b1d24;--surface:#122a33;--text:#e8f1ef;--muted:#96b0b4;--border:#28444e;--accent:#63c7bd;--on-accent:#06201f;--cell:#2a4852;--danger:#ff9b91;--focus:#f2c46d;font-family:system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light;--page:#e9f0f0;--surface:#fcfdfb;--text:#132b33;--muted:#546d74;--border:#cbdada;--accent:#0d6b73;--on-accent:#fff;--cell:#d5e2e1;--danger:#ad3430;--focus:#8a5a00}
+:root{color-scheme:dark;--page:#0b1d24;--surface:#122a33;--text:#e8f1ef;--muted:#96b0b4;--border:#28444e;--accent:#63c7bd;--on-accent:#06201f;--ocean:#0c3442;--ocean-light:#19505b;--ocean-wave:#4b8490;--cell:#58734f;--cell-edge:#354d3c;--shore:#d0c28f;--danger:#ff9b91;--focus:#f2c46d;font-family:system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light;--page:#e9f0f0;--surface:#fcfdfb;--text:#132b33;--muted:#546d74;--border:#cbdada;--accent:#0d6b73;--on-accent:#fff;--ocean:#9dcfd5;--ocean-light:#d8edef;--ocean-wave:#4e8d99;--cell:#c4d69a;--cell-edge:#819566;--shore:#f3e5b7;--danger:#ad3430;--focus:#8a5a00}
 *{box-sizing:border-box}
 body{display:flex;flex-direction:column;min-width:320px;min-height:100vh;margin:0;color:var(--text);background:var(--page) linear-gradient(var(--border) 1px,transparent 1px) 0 0/100% 64px;background-image:linear-gradient(color-mix(in srgb,var(--border) 35%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--border) 35%,transparent) 1px,transparent 1px);background-size:64px 64px}
 h1,h2,h3,.brand-name{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -33,7 +33,8 @@ main{flex:1;padding-block:2rem 3rem}
 .map-card{position:relative;overflow:hidden}
 .map-card:hover,.map-card:focus-within{border-color:var(--accent)}
 .map-card-link{display:block;color:inherit;text-decoration:none}
-.map-preview{height:180px;padding:.75rem;background:var(--page);border-bottom:1px solid var(--border)}
+.map-preview,.renderer-viewport{background-color:var(--ocean);background-image:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--ocean-light) 75%,transparent),transparent 58%),repeating-radial-gradient(ellipse at 78% 116%,transparent 0 42px,color-mix(in srgb,var(--ocean-wave) 20%,transparent) 43px 44px,transparent 45px 85px)}
+.map-preview{height:180px;padding:.75rem;border-bottom:1px solid var(--border)}
 .map-preview-svg,.map-renderer-svg{display:block;width:100%;height:100%}
 .map-card-info{padding:1rem 4rem 1rem 1rem}
 .map-progress{color:var(--accent);font-weight:650;margin-top:.35rem}
@@ -41,13 +42,14 @@ main{flex:1;padding-block:2rem 3rem}
 .map-detail{padding:clamp(1rem,3vw,1.5rem)}
 .detail-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
 .renderer-stats{margin:.75rem 0 .35rem;font-weight:650;font-variant-numeric:tabular-nums}
-.renderer-viewport{height:clamp(300px,62vh,680px);margin-block:.75rem;background:var(--page);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.renderer-viewport{height:clamp(300px,62vh,680px);margin-block:.75rem;border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .map-renderer-svg{touch-action:none;user-select:none;cursor:grab}
-.territory-cell{fill:var(--cell);stroke:var(--surface);stroke-width:1;cursor:pointer}
+.territory-cell{fill:var(--cell);stroke:var(--cell-edge);stroke-width:1.2;cursor:pointer}
 .territory-cell.painted,.territory-cell.painted:focus-visible{fill:transparent;stroke:none}
 .territory-cell:hover,.territory-cell:focus-visible{filter:brightness(1.25);outline:none}
 .territory-cell:focus-visible{stroke:var(--text);stroke-width:4}
 .territory-fill{stroke:none}
+.map-coastline{fill:none;stroke:var(--shore);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .territory-boundary{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .renderer-hint{margin:.25rem 0 .75rem;color:var(--muted);font-size:.9rem}
 .renderer-viewport.is-panning .map-renderer-svg{cursor:grabbing}
@@ -65,3 +67,4 @@ dialog::backdrop{background:#000a}
 .color-option:hover{border-color:var(--accent)}
 .dialog-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.5rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:480px){.data-tools{width:100%;flex-wrap:nowrap;justify-content:center;gap:.4rem}.data-tools-label{display:none}.data-tools>button,.data-tools>.file-button{flex:0 0 auto;min-width:0;min-height:44px;padding-inline:.65rem;font-size:.8rem;white-space:nowrap}}

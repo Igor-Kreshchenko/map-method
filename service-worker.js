@@ -1,4 +1,4 @@
-const CACHE_NAME = "territory-map-tracker-v2";
+const CACHE_NAME = "territory-map-tracker-v6";
 const APP_SHELL = [
   "./",
   "./index.html",

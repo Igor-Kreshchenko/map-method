@@ -47,10 +47,10 @@ function coordinateKey(point) {
   return `${normalize(point.x)},${normalize(point.y)}`;
 }
 
-function createTerritoryPath(map, geometries) {
+function createBoundaryPath(map, geometries, paintedOnly) {
   const edges = new Map();
   map.cells.forEach((cell, index) => {
-    if (!cell.painted) return;
+    if (paintedOnly && !cell.painted) return;
     const vertices = geometries[index].vertices;
     vertices.forEach((start, vertexIndex) => {
       const end = vertices[(vertexIndex + 1) % vertices.length];
@@ -87,7 +87,7 @@ function createScene(map, size) {
       maxY = Math.max(maxY, y);
     }
   }
-  const margin = shape === "hex" ? 3 : 2;
+  const margin = size * (shape === "hex" ? 0.5 : 0.1);
   minX -= margin;
   minY -= margin;
   maxX += margin;
@@ -96,7 +96,8 @@ function createScene(map, size) {
     shape,
     geometries,
     viewBox: `${minX} ${minY} ${maxX - minX} ${maxY - minY}`,
-    boundary: createTerritoryPath(map, geometries),
+    coastline: createBoundaryPath(map, geometries, false),
+    boundary: createBoundaryPath(map, geometries, true),
   };
 }
 
@@ -131,6 +132,13 @@ function appendCells(group, map, scene, interactive) {
     if (cell.painted) return;
     group.append(createCellShape(cell, scene.geometries[index], scene.shape, index, interactive));
   });
+
+  if (scene.coastline) {
+    group.append(svgElement("path", {
+      d: scene.coastline,
+      class: "map-coastline",
+    }));
+  }
 
   const paintedArea = createPaintedAreaPath(map, scene.geometries);
   if (paintedArea) {
